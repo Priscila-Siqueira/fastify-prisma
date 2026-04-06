@@ -10,34 +10,29 @@ generator client {
 
 datasource db {
   provider = "sqlite"
- 
+  //url = env("DATABASE_URL")
 }
 
-model User {
-  id String @id @default(uuid())
-  name String
-  email String @unique
-  createAt DateTime @default(now())
-  updateAt DateTime @updatedAt
+model User{
+  id        String      @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  contacts   Contacts[]
 
   @@map("users")
 }
 
+model Contacts{
+  id        String      @id @default(uuid())
+  name      String
+  email     String   @unique
+  phone     String
+  userId    String
+  createdAt DateTime @default(now())
 
-model Contat {
-  id String @id @default(uuid())
-  name String
-  email String @unique
-  phone String
-  createAt DateTime @default(now())
-  updateAt DateTime @updatedAt
-
- @@map("contacts")
-
+  user User @relation(fields: [userId], references: [id])
+  @@map("contacts")
 }
-
-  
-
-
-
-
