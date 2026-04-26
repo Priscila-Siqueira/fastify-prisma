@@ -1,0 +1,11 @@
+fastify → cria a API HTTP
+@fastify/jwt → autenticação com token JWT
+bcryptjs → criptografar senha
+@fastify/cors → permitir requisições externas
+dotenv → carregar variáveis do arquivo .env
+prisma → criar migrations e gerenciar o schema do banco
+@prisma/client → acessar o SQLite via Prisma ORM
+tsx → executar TypeScript em desenvolvimento
+
+JWT é um comprovante de login temporário.
+O acesso ao banco agora deve passar pelo Prisma Client, não por driver SQL manual.
